@@ -12,6 +12,9 @@ export const initGA = () => {
 
 export const trackPageView = (path) => {
   ReactGA.send({ hitType: "pageview", page: path });
+  if (typeof window !== "undefined" && window.fbq) {
+    window.fbq("track", "PageView");
+  }
 };
 
 export const trackEvent = (category, action, label) => {
