@@ -10,7 +10,7 @@ import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
 import Swiper, { SwiperSlide } from "../../components/swiper";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Accordion } from "react-bootstrap";
 import './styles/cartstyle.css'
 import axiosInstance from '../../config/axiosconfig'
@@ -187,7 +187,7 @@ const ProductImageDescription = ({ spaceTopClass, spaceBottomClass, galleryType,
       const token = localStorage.getItem("token"); // Assuming JWT token is stored in localStorage
 
       if (!token) {
-        navigate('/login-register');
+        navigate('/login-register', { state: { from: location.pathname } });
         return;
       }
 
@@ -216,6 +216,7 @@ const ProductImageDescription = ({ spaceTopClass, spaceBottomClass, galleryType,
     }
   };
   const navigate = useNavigate(); // Initialize navigate hook
+  const location = useLocation(); // Used so login can send the user back here afterwards
 
   // Function to add a product to the cart
 
@@ -228,7 +229,7 @@ const ProductImageDescription = ({ spaceTopClass, spaceBottomClass, galleryType,
     try {
       const token = localStorage.getItem('token');
       if (!token) {
-        navigate('/login-register');
+        navigate('/login-register', { state: { from: location.pathname } });
         return;
       }
       await addToCart(product._id, quantityCount, selectedSize, selectedColor);
@@ -252,7 +253,7 @@ const ProductImageDescription = ({ spaceTopClass, spaceBottomClass, galleryType,
     try {
       const token = localStorage.getItem('token');
       if (!token) {
-        navigate('/login-register');
+        navigate('/login-register', { state: { from: location.pathname } });
         return;
       }
       await addToCart(product._id, quantityCount, selectedSize, selectedColor);

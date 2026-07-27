@@ -292,11 +292,13 @@ const LoginRegister = () => {
 
   const handleSuccess = () => {
     setIsBusy(true);
-    setTimeout(() => navigate("/"), 1500);
+    const returnTo = location.state?.from || "/";
+    setTimeout(() => navigate(returnTo), 1500);
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = "https://looi-store-server-izvs.onrender.com/api/auth/google";
+    const returnTo = location.state?.from || "/";
+    window.location.href = `https://looi-store-server-izvs.onrender.com/api/auth/google?redirect=${encodeURIComponent(returnTo)}`;
   };
 
   const SocialButtons = () => (

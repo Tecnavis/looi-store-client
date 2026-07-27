@@ -21,8 +21,11 @@ const LoginSuccess = () => {
         // username not in token — set a placeholder, user can update in My Account
         localStorage.setItem("username", payload.email.split("@")[0]);
 
-        // Always land on the home page after a successful login
-        navigate("/");
+        // Return to wherever the user was before Google sign-in (e.g. the
+        // product page they clicked "Buy Now" on), falling back to home only
+        // if no redirect target was passed through.
+        const redirectTo = params.get("redirect");
+        navigate(redirectTo ? decodeURIComponent(redirectTo) : "/");
       } catch (err) {
         console.error("Failed to parse token:", err);
         navigate("/login-register?error=invalid_token");
