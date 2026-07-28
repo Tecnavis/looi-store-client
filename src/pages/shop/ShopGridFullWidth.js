@@ -1,6 +1,6 @@
 // editing code-new
 
-import React, { Fragment, useState, useEffect } from 'react';
+import React, { Fragment, useState, useEffect, useContext } from 'react';
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { Card, Row, Col, Form } from "react-bootstrap";
 import SEO from "../../components/seo";
@@ -9,6 +9,7 @@ import ShopTopbar from '../../wrappers/product/ShopTopbar';
 import axiosInstance from '../../config/axiosconfig';
 import { Loader } from 'lucide-react';
 import { getImageUrl } from '../../helpers/imageUrl';
+import { WishlistContext } from '../../context/WishlistContext';
 import '../../wrappers/product/styles/newarrivalstyle.css';
 
 
@@ -30,6 +31,7 @@ const ShopGridFullWidth = () => {
     const [sortOrder, setSortOrder] = useState('default');
     const [wishlistIds, setWishlistIds] = useState(new Set());
     const [wishlistLoading, setWishlistLoading] = useState(new Set());
+    const { fetchWishlistData } = useContext(WishlistContext);
 
     // Fetch user's existing wishlist so hearts render correctly
     useEffect(() => {
@@ -69,6 +71,7 @@ const ShopGridFullWidth = () => {
                 await axiosInstance.post(`/add-wishlist/${id}`);
                 setWishlistIds(prev => new Set([...prev, id]));
             }
+            fetchWishlistData(); // keep navbar wishlist count in sync
         } catch (err) {
             console.error('Wishlist error:', err);
         } finally {

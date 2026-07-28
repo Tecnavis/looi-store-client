@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useContext } from 'react';
 import axiosInstance from '../../config/axiosconfig';
 import './styles/newarrivalstyle.css';
 import { useNavigate } from 'react-router-dom';
 import { getImageUrl } from '../../helpers/imageUrl';
+import { WishlistContext } from '../../context/WishlistContext';
 
 const NewArrival = () => {
   const [products, setProducts] = useState([]);
@@ -13,6 +14,7 @@ const NewArrival = () => {
   const [wishlistLoading, setWishlistLoading] = useState(new Set());
   const [navigatingId, setNavigatingId] = useState(null);
   const navigate = useNavigate();
+  const { fetchWishlistData } = useContext(WishlistContext);
 
   // Fetch user's existing wishlist so hearts render correctly
   useEffect(() => {
@@ -54,6 +56,7 @@ const NewArrival = () => {
         await axiosInstance.post(`/add-wishlist/${id}`);
         setWishlistIds(prev => new Set([...prev, id]));
       }
+      fetchWishlistData(); // keep navbar wishlist count in sync
     } catch (err) {
       console.error('Wishlist error:', err);
     } finally {
