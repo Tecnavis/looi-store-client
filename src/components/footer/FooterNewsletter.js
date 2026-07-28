@@ -17,7 +17,7 @@ const FooterNewsletter = ({
       </div>
       <div className={clsx("subscribe-style", colorClass)}>
         {/* <p><i className="fa fa-map-marker"></i> MADARI TRADERS ,<br/>ANAKKAYAM <br/>MALAPPURAM KERALA,<br/> 676509 (PIN)</p> */}
-        <p><i className="fa fa-phone"></i> 918891022217</p>
+        <p><i className="fa fa-phone"></i> 7356673999</p>
         <p><i className="fa fa-phone"></i> 04833595939</p>
        
         {/* subscribe email */}
