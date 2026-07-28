@@ -68,6 +68,7 @@ const ProductImageDescription = ({ spaceTopClass, spaceBottomClass, galleryType,
   const [currentImages, setCurrentImages] = useState([]);
 
   const [wishlistStatus, setWishlistStatus] = useState(null);
+  const [shareCopied, setShareCopied] = useState(false);
 
   const { addToCart } = useCart();
   const [isInCart, setIsInCart] = useState(false);
@@ -178,6 +179,18 @@ const ProductImageDescription = ({ spaceTopClass, spaceBottomClass, galleryType,
   // wishlist
   const { addToWishlist } = useContext(WishlistContext);
   const [isAddingToWishlist, setIsAddingToWishlist] = useState(false);
+
+  const handleShareProduct = () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      navigator.share({ title: product.name, text: `Check out ${product.name}`, url }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(url).then(() => {
+        setShareCopied(true);
+        setTimeout(() => setShareCopied(false), 1800);
+      });
+    }
+  };
 
   const handleAddToWishlist = async () => {
     if (isAddingToWishlist) return; // guard against double-taps while a request is in flight
@@ -420,7 +433,7 @@ const ProductImageDescription = ({ spaceTopClass, spaceBottomClass, galleryType,
 
               </div>
 
-              <div className="d-flex justify-space-between">
+              <div className="d-flex justify-space-between" style={{ gap: '8px', alignItems: 'stretch' }}>
                 <div className="pro-details-cart " style={{ width: '100%' }}>
                   {isOutOfStock() ? (
                     <button
@@ -469,6 +482,30 @@ const ProductImageDescription = ({ spaceTopClass, spaceBottomClass, galleryType,
                     </button>
                   )}
                 </div>
+
+                <button
+                  onClick={handleShareProduct}
+                  title="Share"
+                  aria-label="Share product"
+                  style={{
+                    height: '40px',
+                    width: '48px',
+                    flexShrink: 0,
+                    border: '#000000 1px solid',
+                    borderRadius: '5px',
+                    background: shareCopied ? '#e8f5e9' : 'transparent',
+                    color: shareCopied ? '#2e7d32' : '#000000',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                  </svg>
+                </button>
 
                 {/* <div className="pro-details-cart " style={{width:'100%'}}>
                   {isInCart ? (
