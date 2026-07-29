@@ -363,7 +363,17 @@ const ProductImageDescription = ({ spaceTopClass, spaceBottomClass, galleryType,
               <hr className="product-divider" style={{ border: '0', height: '1px', backgroundColor: '#00B7EB', marginBottom: '20px' }} />
 
               <div>
-                <h2 className="mt-3 ">₹{price}</h2> <span style={{ textDecoration: 'line-through', color: '#999' }}>₹{product.oldPrice}</span>
+                <h2 className="mt-3 ">
+                  ₹{price}{' '}
+                  {product.oldPrice > price && (
+                    <>
+                      <span style={{ textDecoration: 'line-through', color: '#999', fontSize: '0.6em' }}>₹{product.oldPrice}</span>{' '}
+                      <span style={{ color: 'red', fontSize: '0.55em', fontWeight: 'bold' }}>
+                        {Math.round(((product.oldPrice - price) / product.oldPrice) * 100)}% OFF
+                      </span>
+                    </>
+                  )}
+                </h2>
                 <p className="mb-4">MRP incl. of all taxes</p>
               </div>
 
@@ -540,7 +550,7 @@ const ProductImageDescription = ({ spaceTopClass, spaceBottomClass, galleryType,
                       <h3 className="h5 mb-0" style={{ color: 'grey' }}>Product Details</h3>
                     </Accordion.Header>
                     <Accordion.Body>
-                      <p>{description}</p>
+                      <p style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{description}</p>
                       <div className="mb-3 mt-3">
                         <h5 className="mb-2"><b>Country of Origin -</b> </h5>
                         <p className="ms-3">{countryOfOrigin}</p>
