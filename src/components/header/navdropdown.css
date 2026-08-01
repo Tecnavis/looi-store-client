@@ -1,0 +1,116 @@
+/* ══════════════════════════════════════════════════
+   LOOI — Standard modern category dropdown
+   ══════════════════════════════════════════════════ */
+
+.looi-dropdown {
+  position: absolute;
+  z-index: 999;
+  top: 100%;
+  left: 0;
+  margin-top: 14px;
+
+  min-width: 220px;
+  max-width: 300px;
+  padding: 10px 0;
+
+  text-align: left;
+  white-space: nowrap;
+
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  pointer-events: none;
+}
+
+.main-menu nav ul li:hover > .looi-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.looi-dropdown-group {
+  padding: 0;
+}
+.looi-dropdown-group + .looi-dropdown-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.looi-dropdown-group-title {
+  display: block;
+  padding: 8px 20px 4px;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+
+  color: #9a9a9a;
+}
+
+.looi-dropdown-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.looi-dropdown-link {
+  display: block;
+  padding: 9px 20px;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-transform: capitalize;
+
+  color: #1a1a1a;
+  transition: background-color 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+}
+.looi-dropdown-link:hover {
+  padding-left: 24px;
+  color: #b08d6a;
+  background-color: #f8f7f5;
+}
+
+.looi-dropdown-empty {
+  padding: 10px 20px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* Sidebar (mobile) flyout — simple, no fixed 700px mega panel */
+.sidebar-menu .looi-dropdown {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-top: 0;
+  max-width: 260px;
+  min-width: 200px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.sidebar-menu nav ul li:hover > .looi-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.sidebar-menu .looi-dropdown-group-title {
+  padding-left: 34px;
+  color: #999;
+}
+.sidebar-menu .looi-dropdown-link {
+  padding: 8px 20px 8px 34px;
+  color: #353535;
+}
+.sidebar-menu .looi-dropdown-link:hover {
+  background-color: #f8f7f5;
+  color: #b08d6a;
+}

@@ -687,6 +687,7 @@ import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 import axiosInstance from "../../config/axiosconfig";
 import { useEffect, useState } from "react";
+import "./navdropdown.css";
 
 const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
   const { t } = useTranslation();
@@ -768,24 +769,34 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
                 )}
               </Link>
 
-              <ul className="mega-menu mega-menu-padding" style={{ marginTop: '0', paddingTop: '0' }}>
-                {getCategoriesByMainCategory(mainCategory._id).map((category) => (
-                  <li key={category._id}>
-                    <Link to={process.env.PUBLIC_URL + ``}>
-                      {category.name}
-                    </Link>
-                    <ul>
-                      {getSubcategoriesByCategory(category._id).map((subcategory) => (
-                        <li key={subcategory._id}>
-                          <Link to={process.env.PUBLIC_URL + `/shop-grid-full-width/${subcategory._id}`}>
-                            {subcategory.subcategoryname}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ul>
+              {getCategoriesByMainCategory(mainCategory._id).length > 0 && (
+                <div className="looi-dropdown">
+                  {getCategoriesByMainCategory(mainCategory._id).map((category) => {
+                    const subs = getSubcategoriesByCategory(category._id);
+                    return (
+                      <div className="looi-dropdown-group" key={category._id}>
+                        <span className="looi-dropdown-group-title">{category.name}</span>
+                        {subs.length > 0 ? (
+                          <ul className="looi-dropdown-list">
+                            {subs.map((subcategory) => (
+                              <li key={subcategory._id}>
+                                <Link
+                                  className="looi-dropdown-link"
+                                  to={process.env.PUBLIC_URL + `/shop-grid-full-width/${subcategory._id}`}
+                                >
+                                  {subcategory.subcategoryname}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <div className="looi-dropdown-empty">No products yet</div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </li>
           ))}
           <li>
@@ -805,4 +816,3 @@ NavMenu.propTypes = {
 };
 
 export default NavMenu;
-

@@ -107,7 +107,7 @@ const NewArrival = () => {
     </section>
   );
 
-  const limitedProducts = products.slice(0, 4);
+  const limitedProducts = products;
   if (!limitedProducts.length) return null;
 
   return (
@@ -117,10 +117,6 @@ const NewArrival = () => {
           <span className="na-eyebrow">Just Dropped</span>
           <h2 className="na-title">New Arrivals</h2>
         </div>
-        <button className="na-view-all" onClick={() => navigate('/shop-grid-full-width')}>
-          View All
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
       </div>
 
       <div className="na-grid">
